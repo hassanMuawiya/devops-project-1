@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=hassan
+      - DB_PASSWORD=hassan123
+      - DB_NAME=devopsdb
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: hassan
+      POSTGRES_PASSWORD: hassan123
+      POSTGRES_DB: devopsdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:
